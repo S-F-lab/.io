@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online calculator for fast and accurate calculations.">
+<meta name="keywords" content="calculator, online calculator, free calculator">
+<meta name="author" content="Online Calculator">
+
+<!-- Google AdSense -->
+<script async
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1343968843226817"
+  crossorigin="anonymous"></script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  text-align: center;
+}
+
+.menu {
+  background: #222;
+  padding: 10px;
+}
+
+.menu a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.section {
+  display: none;
+  padding: 15px;
+}
+
+.section.active {
+  display: block;
+}
+
+.calculator {
+  width: 280px;
+  margin: auto;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+#display {
+  width: 100%;
+  height: 40px;
+  font-size: 20px;
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+button {
+  padding: 15px;
+  font-size: 16px;
+  border: none;
+  background: #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.equal {
+  grid-row: span 2;
+  background: #4CAF50;
+  color: #fff;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.ad {
+  margin: 15px 0;
+}
+
+.footer {
+  background: #222;
+  color: #fff;
+  padding: 10px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.cookie-box {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #000;
+  color: #fff;
+  padding: 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="menu">
+  <a onclick="showSection('calculator')">Calculator</a>
+  <a onclick="showSection('about')">About</a>
+  <a onclick="showSection('privacy')">Privacy</a>
+  <a onclick="showSection('contact')">Contact</a>
+  <a onclick="showSection('terms')">Terms</a>
+</nav>
+
+<!-- Calculator -->
+<div id="calculator" class="section active">
+  <h1>Online Calculator</h1>
+  <p>Free online calculator for quick and accurate calculations.</p>
+
+  <!-- TOP AD -->
+  <div class="ad">
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-1343968843226817"
+      data-ad-slot="4994133657"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+
+  <div class="calculator">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('*')">×</button>
+      <button onclick="append('-')">−</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="calculate()" class="equal">=</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('0')" class="zero">0</button>
+      <button onclick="append('.')">.</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM AD -->
+  <div class="ad">
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-1343968843226817"
+      data-ad-slot="7963255385"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+</div>
+
+<!-- About -->
+<div id="about" class="section">
+  <h1>About Us</h1>
+  <p>
+    We provide free and easy-to-use online tools.
+    Our calculator works smoothly on mobile and desktop devices.
+  </p>
+</div>
+
+<!-- Privacy -->
+<div id="privacy" class="section">
+  <h1>Privacy Policy</h1>
+  <p>
+    We do not collect personal data. Google AdSense may use cookies
+    to show relevant ads.
+  </p>
+</div>
+
+<!-- Contact -->
+<div id="contact" class="section">
+  <h1>Contact Us</h1>
+  <p>Email: <strong>shahk5281718@gmail.com</strong></p>
+</div>
+
+<!-- Terms -->
+<div id="terms" class="section">
+  <h1>Terms & Conditions</h1>
+  <p>
+    This website is provided for informational purposes only.
+    We are not responsible for any calculation errors.
+  </p>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  © 2026 Online Calculator. All Rights Reserved.
+</footer>
+
+<!-- Cookie Consent -->
+<div id="cookie-box" class="cookie-box">
+  This website uses cookies to improve user experience and show ads.
+  <button onclick="acceptCookies()">Accept</button>
+</div>
+
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+(adsbygoogle = window.adsbygoogle || []).push({});
+
+function append(val) {
+  document.getElementById("display").value += val;
+}
+function clearDisplay() {
+  document.getElementById("display").value = "";
+}
+function calculate() {
+  try {
+    document.getElementById("display").value =
+      eval(document.getElementById("display").value);
+  } catch {
+    document.getElementById("display").value = "Error";
+  }
+}
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+function acceptCookies() {
+  document.getElementById("cookie-box").style.display = "none";
+  localStorage.setItem("cookiesAccepted", "yes");
+}
+if (localStorage.getItem("cookiesAccepted") === "yes") {
+  document.getElementById("cookie-box").style.display = "none";
+}
+</script>
+
+</body>
+</html>
