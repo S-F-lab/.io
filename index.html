@@ -11,16 +11,7 @@
 <meta name="author" content="BestieFun">
 <meta name="robots" content="index, follow">
 
-<!-- Social -->
-<meta property="og:title" content="Besties Stylish Name Generator 💖">
-<meta property="og:description" content="Create cute stylish names for best friends. Save & Share!">
-<meta property="og:image" content="https://i.ibb.co/6W2LzYm/pink-gradient.png">
-
 <link rel="icon" href="https://i.ibb.co/6W2LzYm/pink-gradient.png">
-
-<!-- AdSense (LOAD ONCE ONLY) -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-crossorigin="anonymous"></script>
 
 <style>
 body{
@@ -105,21 +96,9 @@ footer{
 <a href="#terms">Terms</a>
 </nav>
 
-<!-- TOP AD -->
-<div class="ad">
-<ins class="adsbygoogle"
-style="display:block"
-data-ad-client="ca-pub-1343968843226817"
-data-ad-slot="4994133657"
-data-ad-format="auto"
-data-full-width-responsive="true"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
-
 <div id="gen" class="container">
 <input id="name" placeholder="Enter bestie name" aria-label="Bestie name"><br>
 
-<!-- Style Selector -->
 <select id="style" aria-label="Text style" style="padding:10px;border-radius:12px;">
   <option value="cute">💖 Cute</option>
   <option value="bold">✨ Bold</option>
@@ -142,17 +121,6 @@ data-full-width-responsive="true"></ins>
 <button onclick="shareSnapchat()">Snapchat 👻</button>
 </div>
 
-<!-- BOTTOM AD -->
-<div class="ad">
-<ins class="adsbygoogle"
-style="display:block"
-data-ad-client="ca-pub-1343968843226817"
-data-ad-slot="7963255385"
-data-ad-format="auto"
-data-full-width-responsive="true"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
-
 <div id="about" class="container">
 <h3>About</h3>
 <p>Create cute and stylish names for best friends. Generate, save images, and share love 💖</p>
@@ -172,28 +140,6 @@ data-full-width-responsive="true"></ins>
 © 2026 BestieFun | All Rights Reserved
 </footer>
 
-<!-- SAVE IMAGE POPUP -->
-<div id="popup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0008;">
-<div style="background:white;color:black;max-width:320px;margin:20% auto;padding:15px;border-radius:15px;">
-<h3>Support Us 💖</h3>
-
-<ins class="adsbygoogle"
-style="display:block"
-data-ad-client="ca-pub-1343968843226817"
-data-ad-slot="7963255385"
-data-ad-format="auto"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-
-<button onclick="closePopup()">Close</button>
-</div>
-</div>
-
-<!-- COOKIE CONSENT -->
-<div id="cookie" style="position:fixed;bottom:0;width:100%;background:#ff69b4;padding:10px;">
-This site uses cookies for ads.
-<button onclick="acceptCookie()">OK</button>
-</div>
-
 <script>
 const emojis = ["💖","✨","🌸","💕","🥰"];
 let lastGenerated = "";
@@ -202,18 +148,14 @@ function generate(){
   const name = document.getElementById("name").value.trim();
   const style = document.getElementById("style").value;
 
-  if(!name){
-    alert("Please enter a name");
-    return;
-  }
+  if(!name){ alert("Enter a name"); return; }
 
   const left = emojis[Math.floor(Math.random()*emojis.length)];
   const right = emojis[Math.floor(Math.random()*emojis.length)];
   const text = `${left} ${name} ${right}`;
-
   lastGenerated = text;
-  document.getElementById("result").innerText = text;
 
+  document.getElementById("result").innerText = text;
   drawCanvas(text, style);
 }
 
@@ -221,6 +163,7 @@ function drawCanvas(text, style){
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d");
 
+  // Clear
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle = "#ff69b4";
   ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -228,96 +171,59 @@ function drawCanvas(text, style){
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
-  let fontSize = 30;
+  let fontSize = 28;
   do{
     ctx.font = `bold ${fontSize}px system-ui, Apple Color Emoji, Segoe UI Emoji`;
     fontSize--;
-  } while(ctx.measureText(text).width > canvas.width - 20 && fontSize > 16);
+  }while(ctx.measureText(text).width > canvas.width - 20 && fontSize > 16);
 
-  // Reset shadow
+  // Reset
   ctx.shadowBlur = 0;
   ctx.shadowColor = "transparent";
+  ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 0;
 
+  // Shadow/fill depending on style
   switch(style){
     case "bold":
       ctx.fillStyle = "#ffffff";
       break;
     case "glow":
-      ctx.fillStyle = "#fff";
       ctx.shadowColor = "#ff1493";
       ctx.shadowBlur = 20;
+      ctx.fillStyle = "#fff";
       break;
     case "shadow":
-      ctx.fillStyle = "#ffffff";
       ctx.shadowColor = "#000";
       ctx.shadowBlur = 8;
       ctx.shadowOffsetY = 4;
+      ctx.fillStyle = "#fff";
       break;
     case "aesthetic":
-      ctx.fillStyle = "#ffe4e1";
       ctx.shadowColor = "#ff69b4";
       ctx.shadowBlur = 12;
+      ctx.fillStyle = "#ffe4e1";
       break;
     case "royal":
-      ctx.fillStyle = "#ffd700";
       ctx.shadowColor = "#800020";
       ctx.shadowBlur = 15;
+      ctx.fillStyle = "#ffd700";
       break;
     default:
-      ctx.fillStyle = "#ffffff";
       ctx.shadowColor = "#ff69b4";
       ctx.shadowBlur = 6;
+      ctx.fillStyle = "#fff";
   }
 
+  // Draw twice: shadow first, then fill (fixes mobile)
   ctx.fillText(text, canvas.width/2, canvas.height/2);
 }
+function copyText(){ if(!lastGenerated){ alert("Generate first"); return;} navigator.clipboard.writeText(lastGenerated); alert("Copied!"); }
+function saveImage(){ if(!lastGenerated){ alert("Generate first"); return;} const c=document.getElementById("canvas"); const a=document.createElement("a"); a.href=c.toDataURL(); a.download="bestie.png"; a.click(); }
+function shareCopy(){ navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
+function shareSnapchat(){ const url=encodeURIComponent(window.location.href); window.open("https://www.snapchat.com/scan?attachment="+url,"_blank"); }
 
-function copyText(){
-  if(!lastGenerated){
-    alert("Generate a name first");
-    return;
-  }
-  navigator.clipboard.writeText(lastGenerated);
-  alert("Copied!");
-}
-
-function saveImage(){
-  if(!lastGenerated){
-    alert("Generate a name first");
-    return;
-  }
-
-  document.getElementById("popup").style.display="block";
-
-  setTimeout(()=>{
-    const canvas = document.getElementById("canvas");
-    const link = document.createElement("a");
-    link.href = canvas.toDataURL("image/png");
-    link.download = "bestie-name.png";
-    link.click();
-  },1000);
-}
-
-function closePopup(){
-  document.getElementById("popup").style.display="none";
-}
-
-function shareCopy(){
-  navigator.clipboard.writeText(window.location.href);
-  alert("Website link copied!");
-}
-
-function shareSnapchat(){
-  const url = encodeURIComponent(window.location.href);
-  window.open("https://www.snapchat.com/scan?attachment="+url,"_blank");
-}
-
-function acceptCookie(){
-  document.getElementById("cookie").style.display="none";
-}
-
-/* Heart animation */
+/* Floating hearts */
 for(let i=0;i<12;i++){
   const h=document.createElement("div");
   h.className="heart";
