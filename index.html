@@ -6,8 +6,8 @@
 <title>Besties Stylish Name Generator 💖</title>
 
 <!-- SEO -->
-<meta name="description" content="Create stylish besties names with emojis, save images, and share with friends. Cute pink design made for best friends.">
-<meta name="keywords" content="Besties Name Generator, Stylish Name, Pink Name Generator, Best Friend Name">
+<meta name="description" content="Create stylish besties names with emojis. Generate, save image, and share with friends. Cute pink best friend name generator.">
+<meta name="keywords" content="Besties Name Generator, Stylish Name, Best Friend Name, Cute Name Generator">
 <meta name="author" content="BestieFun">
 <meta name="robots" content="index, follow">
 
@@ -17,6 +17,10 @@
 <meta property="og:image" content="https://i.ibb.co/6W2LzYm/pink-gradient.png">
 
 <link rel="icon" href="https://i.ibb.co/6W2LzYm/pink-gradient.png">
+
+<!-- AdSense (LOAD ONCE ONLY) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+crossorigin="anonymous"></script>
 
 <style>
 body{
@@ -45,11 +49,12 @@ nav a{
   padding:20px;
   border-radius:20px;
 }
-input{
+input, select{
   width:85%;
   padding:12px;
   border-radius:12px;
   border:none;
+  margin:6px 0;
 }
 button{
   padding:12px 20px;
@@ -65,6 +70,7 @@ button:hover{background:#ff1493;}
 canvas{
   margin-top:15px;
   border-radius:15px;
+  background:#ff69b4;
 }
 .ad{
   margin:25px auto;
@@ -101,7 +107,6 @@ footer{
 
 <!-- TOP AD -->
 <div class="ad">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <ins class="adsbygoogle"
 style="display:block"
 data-ad-client="ca-pub-1343968843226817"
@@ -112,7 +117,19 @@ data-full-width-responsive="true"></ins>
 </div>
 
 <div id="gen" class="container">
-<input id="name" placeholder="Enter bestie name"><br>
+<input id="name" placeholder="Enter bestie name" aria-label="Bestie name"><br>
+
+<!-- Style Selector -->
+<select id="style" aria-label="Text style" style="padding:10px;border-radius:12px;">
+  <option value="cute">💖 Cute</option>
+  <option value="bold">✨ Bold</option>
+  <option value="glow">🌸 Glow</option>
+  <option value="shadow">💕 Shadow</option>
+  <option value="aesthetic">🥰 Aesthetic</option>
+  <option value="royal">👑 Royal</option>
+</select>
+<br>
+
 <button onclick="generate()">Generate</button>
 <button onclick="copyText()">Copy</button>
 
@@ -138,24 +155,24 @@ data-full-width-responsive="true"></ins>
 
 <div id="about" class="container">
 <h3>About</h3>
-<p>This website helps you create cute and stylish names for best friends. Save images and share with love 💖</p>
+<p>Create cute and stylish names for best friends. Generate, save images, and share love 💖</p>
 </div>
 
 <div id="privacy" class="container">
 <h3>Privacy Policy</h3>
-<p>We do not collect personal data. Ads are provided by Google AdSense. Cookies may be used for ads personalization.</p>
+<p>We do not collect personal data. Third-party ads may use cookies for personalization.</p>
 </div>
 
 <div id="terms" class="container">
 <h3>Terms & Conditions</h3>
-<p>This website is for entertainment only. By using this site you agree to our terms.</p>
+<p>This website is for entertainment purposes only.</p>
 </div>
 
 <footer>
 © 2026 BestieFun | All Rights Reserved
 </footer>
 
-<!-- SAVE IMAGE AD POPUP -->
+<!-- SAVE IMAGE POPUP -->
 <div id="popup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0008;">
 <div style="background:white;color:black;max-width:320px;margin:20% auto;padding:15px;border-radius:15px;">
 <h3>Support Us 💖</h3>
@@ -178,68 +195,137 @@ This site uses cookies for ads.
 </div>
 
 <script>
-const emojis=["💖","✨","🌸","💕","🥰"];
+const emojis = ["💖","✨","🌸","💕","🥰"];
+let lastGenerated = "";
 
 function generate(){
- let n=document.getElementById("name").value;
- if(!n)return alert("Enter name");
- let r=emojis[Math.floor(Math.random()*emojis.length)]+" "+n+" "+emojis[Math.floor(Math.random()*emojis.length)];
- document.getElementById("result").innerText=r;
- let c=document.getElementById("canvas");
- let x=c.getContext("2d");
- x.fillStyle="#ff69b4";
- x.fillRect(0,0,300,300);
- x.fillStyle="white";
- x.font="24px Arial";
- x.textAlign="center";
- x.fillText(r,150,150);
+  const name = document.getElementById("name").value.trim();
+  const style = document.getElementById("style").value;
+
+  if(!name){
+    alert("Please enter a name");
+    return;
+  }
+
+  const left = emojis[Math.floor(Math.random()*emojis.length)];
+  const right = emojis[Math.floor(Math.random()*emojis.length)];
+  const text = `${left} ${name} ${right}`;
+
+  lastGenerated = text;
+  document.getElementById("result").innerText = text;
+
+  drawCanvas(text, style);
+}
+
+function drawCanvas(text, style){
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#ff69b4";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  let fontSize = 30;
+  do{
+    ctx.font = `bold ${fontSize}px system-ui, Apple Color Emoji, Segoe UI Emoji`;
+    fontSize--;
+  } while(ctx.measureText(text).width > canvas.width - 20 && fontSize > 16);
+
+  // Reset shadow
+  ctx.shadowBlur = 0;
+  ctx.shadowColor = "transparent";
+  ctx.shadowOffsetY = 0;
+
+  switch(style){
+    case "bold":
+      ctx.fillStyle = "#ffffff";
+      break;
+    case "glow":
+      ctx.fillStyle = "#fff";
+      ctx.shadowColor = "#ff1493";
+      ctx.shadowBlur = 20;
+      break;
+    case "shadow":
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#000";
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
+      break;
+    case "aesthetic":
+      ctx.fillStyle = "#ffe4e1";
+      ctx.shadowColor = "#ff69b4";
+      ctx.shadowBlur = 12;
+      break;
+    case "royal":
+      ctx.fillStyle = "#ffd700";
+      ctx.shadowColor = "#800020";
+      ctx.shadowBlur = 15;
+      break;
+    default:
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#ff69b4";
+      ctx.shadowBlur = 6;
+  }
+
+  ctx.fillText(text, canvas.width/2, canvas.height/2);
 }
 
 function copyText(){
- navigator.clipboard.writeText(document.getElementById("result").innerText);
- alert("Copied!");
+  if(!lastGenerated){
+    alert("Generate a name first");
+    return;
+  }
+  navigator.clipboard.writeText(lastGenerated);
+  alert("Copied!");
 }
 
 function saveImage(){
- document.getElementById("popup").style.display="block";
- setTimeout(()=>{
- let c=document.getElementById("canvas");
- let a=document.createElement("a");
- a.href=c.toDataURL();
- a.download="bestie.png";
- a.click();
- },1200);
+  if(!lastGenerated){
+    alert("Generate a name first");
+    return;
+  }
+
+  document.getElementById("popup").style.display="block";
+
+  setTimeout(()=>{
+    const canvas = document.getElementById("canvas");
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
+    link.download = "bestie-name.png";
+    link.click();
+  },1000);
 }
 
 function closePopup(){
- document.getElementById("popup").style.display="none";
+  document.getElementById("popup").style.display="none";
 }
 
 function shareCopy(){
- navigator.clipboard.writeText(window.location.href);
- alert("Website link copied!");
+  navigator.clipboard.writeText(window.location.href);
+  alert("Website link copied!");
 }
 
-/* SNAPCHAT FULL LINK SHARE */
 function shareSnapchat(){
- const siteUrl = encodeURIComponent(window.location.href);
- const snapLink = "https://www.snapchat.com/scan?attachment=" + siteUrl;
- window.open(snapLink,"_blank");
+  const url = encodeURIComponent(window.location.href);
+  window.open("https://www.snapchat.com/scan?attachment="+url,"_blank");
 }
 
 function acceptCookie(){
- document.getElementById("cookie").style.display="none";
+  document.getElementById("cookie").style.display="none";
 }
 
-/* Heart animation on first visit */
-for(let i=0;i<15;i++){
- let h=document.createElement("div");
- h.className="heart";
- h.innerText="💖";
- h.style.left=Math.random()*100+"%";
- h.style.bottom="0";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),3000);
+/* Heart animation */
+for(let i=0;i<12;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"%";
+  h.style.bottom="0";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3000);
 }
 </script>
 
