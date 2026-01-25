@@ -1,249 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Online Calculator</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free online calculator for fast and accurate calculations.">
-<meta name="keywords" content="calculator, online calculator, free calculator">
-<meta name="author" content="Online Calculator">
+  <meta charset="UTF-8">
+  <title>Free Online Calculator Hub | Basic, BMI, EMI, Percentage & Age Calculator</title>
+  <meta name="description" content="Use free online calculator tools including basic calculator, percentage calculator, BMI calculator, EMI calculator, and age calculator. Fast, accurate, and easy to use.">
+  <meta name="keywords" content="online calculator, free calculator, percentage calculator, bmi calculator, emi calculator, age calculator">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Google AdSense -->
-<script async
-  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1343968843226817"
-  crossorigin="anonymous"></script>
+  <!-- Google AdSense Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1343968843226817" crossorigin="anonymous"></script>
 
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f2f2f2;
-  margin: 0;
-  text-align: center;
-}
-
-.menu {
-  background: #222;
-  padding: 10px;
-}
-
-.menu a {
-  color: #fff;
-  margin: 0 10px;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.section {
-  display: none;
-  padding: 15px;
-}
-
-.section.active {
-  display: block;
-}
-
-.calculator {
-  width: 280px;
-  margin: auto;
-  background: #fff;
-  padding: 15px;
-  border-radius: 10px;
-}
-
-#display {
-  width: 100%;
-  height: 40px;
-  font-size: 20px;
-  text-align: right;
-  margin-bottom: 10px;
-}
-
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-}
-
-button {
-  padding: 15px;
-  font-size: 16px;
-  border: none;
-  background: #ddd;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.equal {
-  grid-row: span 2;
-  background: #4CAF50;
-  color: #fff;
-}
-
-.zero {
-  grid-column: span 2;
-}
-
-.ad {
-  margin: 15px 0;
-}
-
-.footer {
-  background: #222;
-  color: #fff;
-  padding: 10px;
-  font-size: 12px;
-  margin-top: 20px;
-}
-
-.cookie-box {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #000;
-  color: #fff;
-  padding: 10px;
-  font-size: 13px;
-}
-</style>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; }
+    header { background: #1e1e1e; color: white; padding: 15px; text-align: center; }
+    nav { margin-top: 10px; }
+    nav a { color: white; margin: 5px; text-decoration: none; display: inline-block; }
+    .container { padding: 15px; }
+    .calculator { background: white; margin: 20px auto; padding: 15px; max-width: 420px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .calculator h2 { text-align: center; }
+    .calculator input { width: 100%; padding: 12px; margin: 6px 0; font-size: 16px; }
+    .calculator button { width: 100%; padding: 12px; margin-top: 8px; background: #007bff; color: white; border: none; font-size: 16px; border-radius: 6px; cursor:pointer; }
+    .calculator button:hover { background: #0056b3; }
+    .ad-box { background: #f0f0f0; padding: 10px; margin: 15px 0; text-align: center; }
+    .seo-text { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; }
+    footer { background: #1e1e1e; color: white; text-align: center; padding: 10px; margin-top: 30px; }
+    @media (min-width: 768px) { nav a { margin: 0 15px; } }
+  </style>
 </head>
-
 <body>
 
-<!-- Navigation -->
-<nav class="menu">
-  <a onclick="showSection('calculator')">Calculator</a>
-  <a onclick="showSection('about')">About</a>
-  <a onclick="showSection('privacy')">Privacy</a>
-  <a onclick="showSection('contact')">Contact</a>
-  <a onclick="showSection('terms')">Terms</a>
-</nav>
+<header>
+  <h1>Simple Calculator Hub</h1>
+  <nav>
+    <a href="#basic">Basic</a>
+    <a href="#percentage">Percentage</a>
+    <a href="#bmi">BMI</a>
+    <a href="#emi">EMI</a>
+    <a href="#age">Age</a>
+  </nav>
+</header>
 
-<!-- Calculator -->
-<div id="calculator" class="section active">
-  <h1>Online Calculator</h1>
-  <p>Free online calculator for quick and accurate calculations.</p>
+<div class="container">
 
-  <!-- TOP AD -->
-  <div class="ad">
-    <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-1343968843226817"
-      data-ad-slot="4994133657"
-      data-ad-format="auto"
-      data-full-width-responsive="true"></ins>
-  </div>
-
-  <div class="calculator">
-    <input type="text" id="display" disabled>
-    <div class="buttons">
-      <button onclick="clearDisplay()">C</button>
-      <button onclick="append('/')">÷</button>
-      <button onclick="append('*')">×</button>
-      <button onclick="append('-')">−</button>
-
-      <button onclick="append('7')">7</button>
-      <button onclick="append('8')">8</button>
-      <button onclick="append('9')">9</button>
-      <button onclick="append('+')">+</button>
-
-      <button onclick="append('4')">4</button>
-      <button onclick="append('5')">5</button>
-      <button onclick="append('6')">6</button>
-      <button onclick="calculate()" class="equal">=</button>
-
-      <button onclick="append('1')">1</button>
-      <button onclick="append('2')">2</button>
-      <button onclick="append('3')">3</button>
-      <button onclick="append('0')" class="zero">0</button>
-      <button onclick="append('.')">.</button>
+  <!-- BASIC CALCULATOR -->
+  <div class="calculator" id="basic">
+    <h2>Basic Calculator</h2>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1343968843226817"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
+    <input type="number" id="num1" placeholder="Number 1">
+    <input type="number" id="num2" placeholder="Number 2">
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">−</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
+    <h3 id="result">Result: </h3>
   </div>
 
-  <!-- BOTTOM AD -->
-  <div class="ad">
-    <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-1343968843226817"
-      data-ad-slot="7963255385"
-      data-ad-format="auto"
-      data-full-width-responsive="true"></ins>
+  <!-- PERCENTAGE CALCULATOR -->
+  <div class="calculator" id="percentage">
+    <h2>Percentage Calculator</h2>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1343968843226817"
+           data-ad-slot="1234567891"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    <input type="number" id="percentValue" placeholder="Value">
+    <input type="number" id="percentTotal" placeholder="Total">
+    <button onclick="percentageCalc()">Calculate %</button>
+    <p id="percentResult"></p>
   </div>
+
+  <!-- BMI CALCULATOR -->
+  <div class="calculator" id="bmi">
+    <h2>BMI Calculator</h2>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1343968843226817"
+           data-ad-slot="1234567892"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+    <button onclick="bmiCalc()">Calculate BMI</button>
+    <p id="bmiResult"></p>
+  </div>
+
+  <!-- EMI CALCULATOR -->
+  <div class="calculator" id="emi">
+    <h2>Loan EMI Calculator</h2>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1343968843226817"
+           data-ad-slot="1234567893"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    <input type="number" id="loanAmount" placeholder="Loan Amount">
+    <input type="number" id="interestRate" placeholder="Annual Interest %">
+    <input type="number" id="loanYears" placeholder="Years">
+    <button onclick="emiCalc()">Calculate EMI</button>
+    <p id="emiResult"></p>
+  </div>
+
+  <!-- AGE CALCULATOR -->
+  <div class="calculator" id="age">
+    <h2>Age Calculator</h2>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-1343968843226817"
+           data-ad-slot="1234567894"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    <input type="date" id="birthDate">
+    <button onclick="ageCalc()">Calculate Age</button>
+    <p id="ageResult"></p>
+  </div>
+
+  <!-- SEO TEXT -->
+  <section class="seo-text">
+    <h2>Free Online Calculator Tools</h2>
+    <p>
+      Our website provides free and easy-to-use online calculator tools for students, professionals, and everyday users.
+      You can perform quick math calculations, calculate percentages, check your BMI, calculate EMI, or your age.
+    </p>
+    <p>
+      All calculators are fast, mobile-friendly, and require no registration. This website is designed to help users save time and get accurate results instantly.
+    </p>
+    <p>
+      We regularly update our tools to ensure accuracy and usability. If you find this website helpful, bookmark it and share it with others.
+    </p>
+  </section>
+
 </div>
 
-<!-- About -->
-<div id="about" class="section">
-  <h1>About Us</h1>
-  <p>
-    We provide free and easy-to-use online tools.
-    Our calculator works smoothly on mobile and desktop devices.
-  </p>
-</div>
-
-<!-- Privacy -->
-<div id="privacy" class="section">
-  <h1>Privacy Policy</h1>
-  <p>
-    We do not collect personal data. Google AdSense may use cookies
-    to show relevant ads.
-  </p>
-</div>
-
-<!-- Contact -->
-<div id="contact" class="section">
-  <h1>Contact Us</h1>
-  <p>Email: <strong>shahk5281718@gmail.com</strong></p>
-</div>
-
-<!-- Terms -->
-<div id="terms" class="section">
-  <h1>Terms & Conditions</h1>
-  <p>
-    This website is provided for informational purposes only.
-    We are not responsible for any calculation errors.
-  </p>
-</div>
-
-<!-- Footer -->
-<footer class="footer">
-  © 2026 Online Calculator. All Rights Reserved.
+<footer>
+  <p>© 2026 Simple Calculator Hub | All Rights Reserved</p>
 </footer>
 
-<!-- Cookie Consent -->
-<div id="cookie-box" class="cookie-box">
-  This website uses cookies to improve user experience and show ads.
-  <button onclick="acceptCookies()">Accept</button>
-</div>
-
 <script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-(adsbygoogle = window.adsbygoogle || []).push({});
+// Basic Calculator
+function calculate(op) {
+  let a = parseFloat(document.getElementById("num1").value);
+  let b = parseFloat(document.getElementById("num2").value);
+  if (isNaN(a) || isNaN(b)) { document.getElementById("result").innerText = "Result: Enter numbers"; return; }
+  let res;
+  if (op === "+") res = a + b;
+  if (op === "-") res = a - b;
+  if (op === "*") res = a * b;
+  if (op === "/") res = b !== 0 ? a / b : "Error";
+  document.getElementById("result").innerText = "Result: " + res;
+}
 
-function append(val) {
-  document.getElementById("display").value += val;
+// Percentage Calculator
+function percentageCalc() {
+  let value = document.getElementById("percentValue").value;
+  let total = document.getElementById("percentTotal").value;
+  if (value === "" || total === "" || total == 0) { document.getElementById("percentResult").innerText = "Enter valid numbers"; return; }
+  let result = (value / total) * 100;
+  document.getElementById("percentResult").innerText = "Result: " + result.toFixed(2) + "%";
 }
-function clearDisplay() {
-  document.getElementById("display").value = "";
+
+// BMI Calculator
+function bmiCalc() {
+  let w = document.getElementById("weight").value;
+  let h = document.getElementById("height").value;
+  if (w === "" || h === "") { document.getElementById("bmiResult").innerText = "Enter valid numbers"; return; }
+  let bmi = w / ((h / 100) * (h / 100));
+  document.getElementById("bmiResult").innerText = "Your BMI: " + bmi.toFixed(2);
 }
-function calculate() {
-  try {
-    document.getElementById("display").value =
-      eval(document.getElementById("display").value);
-  } catch {
-    document.getElementById("display").value = "Error";
-  }
+
+// EMI Calculator
+function emiCalc() {
+  let p = document.getElementById("loanAmount").value;
+  let r = document.getElementById("interestRate").value / 12 / 100;
+  let n = document.getElementById("loanYears").value * 12;
+  if (p === "" || r === "" || n === "") { document.getElementById("emiResult").innerText = "Enter valid values"; return; }
+  let emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  document.getElementById("emiResult").innerText = "Monthly EMI: " + emi.toFixed(2);
 }
-function showSection(id) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-}
-function acceptCookies() {
-  document.getElementById("cookie-box").style.display = "none";
-  localStorage.setItem("cookiesAccepted", "yes");
-}
-if (localStorage.getItem("cookiesAccepted") === "yes") {
-  document.getElementById("cookie-box").style.display = "none";
+
+// Age Calculator
+function ageCalc() {
+  let dob = new Date(document.getElementById("birthDate").value);
+  let today = new Date();
+  if (!dob.getTime()) { document.getElementById("ageResult").innerText = "Select valid date"; return; }
+  let age = today.getFullYear() - dob.getFullYear();
+  let m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  document.getElementById("ageResult").innerText = "Your Age: " + age + " years";
 }
 </script>
 
