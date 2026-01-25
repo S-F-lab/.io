@@ -5,83 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Besties Stylish Name Generator 💖</title>
 
-<!-- SEO -->
+<!-- AdSense Script -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1343968843226817"
+crossorigin="anonymous"></script>
+
+<!-- SEO and Social Meta -->
 <meta name="description" content="Create stylish besties names with emojis. Generate, save image, and share with friends. Cute pink best friend name generator.">
 <meta name="keywords" content="Besties Name Generator, Stylish Name, Best Friend Name, Cute Name Generator">
 <meta name="author" content="BestieFun">
 <meta name="robots" content="index, follow">
-
+<meta property="og:title" content="Besties Stylish Name Generator 💖">
+<meta property="og:description" content="Create cute stylish names for best friends. Save & Share!">
+<meta property="og:image" content="https://i.ibb.co/6W2LzYm/pink-gradient.png">
 <link rel="icon" href="https://i.ibb.co/6W2LzYm/pink-gradient.png">
 
 <style>
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(#ffc0cb,#ffb6c1);
-  color:white;
-  text-align:center;
-}
-header{
-  padding:20px;
-  font-size:28px;
-  font-weight:bold;
-  background:rgba(255,255,255,0.15);
-}
-nav a{
-  margin:10px;
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-}
-.container{
-  max-width:550px;
-  margin:20px auto;
-  background:rgba(255,255,255,0.15);
-  padding:20px;
-  border-radius:20px;
-}
-input, select{
-  width:85%;
-  padding:12px;
-  border-radius:12px;
-  border:none;
-  margin:6px 0;
-}
-button{
-  padding:12px 20px;
-  margin:8px;
-  border:none;
-  border-radius:12px;
-  background:#ff69b4;
-  color:white;
-  font-size:16px;
-  cursor:pointer;
-}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#ffc0cb,#ffb6c1);color:white;text-align:center;}
+header{padding:20px;font-size:28px;font-weight:bold;background:rgba(255,255,255,0.15);}
+nav a{margin:10px;color:white;text-decoration:none;font-weight:bold;}
+.container{max-width:550px;margin:20px auto;background:rgba(255,255,255,0.15);padding:20px;border-radius:20px;}
+input, select{width:85%;padding:12px;border-radius:12px;border:none;margin:6px 0;}
+button{padding:12px 20px;margin:8px;border:none;border-radius:12px;background:#ff69b4;color:white;font-size:16px;cursor:pointer;}
 button:hover{background:#ff1493;}
-canvas{
-  margin-top:15px;
-  border-radius:15px;
-  background:#ff69b4;
-}
-.ad{
-  margin:25px auto;
-  max-width:728px;
-}
-footer{
-  margin-top:30px;
-  padding:15px;
-  background:rgba(255,255,255,0.15);
-  font-size:14px;
-}
-.heart{
-  position:fixed;
-  font-size:24px;
-  animation:float 3s ease-out forwards;
-}
-@keyframes float{
-  from{transform:translateY(0);opacity:1;}
-  to{transform:translateY(-200px);opacity:0;}
-}
+canvas{margin-top:15px;border-radius:15px;background:#ff69b4;}
+.ad{margin:25px auto;max-width:728px;}
+footer{margin-top:30px;padding:15px;background:rgba(255,255,255,0.15);font-size:14px;}
+.heart{position:fixed;font-size:24px;animation:float 3s ease-out forwards;}
+@keyframes float{from{transform:translateY(0);opacity:1;}to{transform:translateY(-200px);opacity:0;}}
 </style>
 </head>
 
@@ -95,6 +45,17 @@ footer{
 <a href="#privacy">Privacy</a>
 <a href="#terms">Terms</a>
 </nav>
+
+<!-- Top Ad -->
+<div class="ad">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-1343968843226817"
+data-ad-slot="4994133657"
+data-ad-format="auto"
+data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</div>
 
 <div id="gen" class="container">
 <input id="name" placeholder="Enter bestie name" aria-label="Bestie name"><br>
@@ -119,6 +80,17 @@ footer{
 <h3>Share 💕</h3>
 <button onclick="shareCopy()">Copy Link</button>
 <button onclick="shareSnapchat()">Snapchat 👻</button>
+</div>
+
+<!-- Bottom Ad -->
+<div class="ad">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-1343968843226817"
+data-ad-slot="7963255385"
+data-ad-format="auto"
+data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
 </div>
 
 <div id="about" class="container">
@@ -147,7 +119,6 @@ let lastGenerated = "";
 function generate(){
   const name = document.getElementById("name").value.trim();
   const style = document.getElementById("style").value;
-
   if(!name){ alert("Enter a name"); return; }
 
   const left = emojis[Math.floor(Math.random()*emojis.length)];
@@ -163,7 +134,6 @@ function drawCanvas(text, style){
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d");
 
-  // Clear
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle = "#ff69b4";
   ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -177,13 +147,11 @@ function drawCanvas(text, style){
     fontSize--;
   }while(ctx.measureText(text).width > canvas.width - 20 && fontSize > 16);
 
-  // Reset
   ctx.shadowBlur = 0;
   ctx.shadowColor = "transparent";
   ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 0;
 
-  // Shadow/fill depending on style
   switch(style){
     case "bold":
       ctx.fillStyle = "#ffffff";
@@ -215,15 +183,15 @@ function drawCanvas(text, style){
       ctx.fillStyle = "#fff";
   }
 
-  // Draw twice: shadow first, then fill (fixes mobile)
   ctx.fillText(text, canvas.width/2, canvas.height/2);
 }
+
 function copyText(){ if(!lastGenerated){ alert("Generate first"); return;} navigator.clipboard.writeText(lastGenerated); alert("Copied!"); }
 function saveImage(){ if(!lastGenerated){ alert("Generate first"); return;} const c=document.getElementById("canvas"); const a=document.createElement("a"); a.href=c.toDataURL(); a.download="bestie.png"; a.click(); }
 function shareCopy(){ navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
 function shareSnapchat(){ const url=encodeURIComponent(window.location.href); window.open("https://www.snapchat.com/scan?attachment="+url,"_blank"); }
 
-/* Floating hearts */
+/* Floating hearts animation */
 for(let i=0;i<12;i++){
   const h=document.createElement("div");
   h.className="heart";
