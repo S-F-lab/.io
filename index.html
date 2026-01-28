@@ -22,7 +22,8 @@ crossorigin="anonymous"></script>
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#ffc0cb,#ffb6c1);color:white;text-align:center;}
 header{padding:20px;font-size:28px;font-weight:bold;background:rgba(255,255,255,0.15);}
-nav a{margin:10px;color:white;text-decoration:none;font-weight:bold;}
+nav{padding:10px;background:rgba(255,255,255,0.1);}
+nav a{margin:8px;color:white;text-decoration:none;font-weight:bold;display:inline-block;}
 .container{max-width:550px;margin:20px auto;background:rgba(255,255,255,0.15);padding:20px;border-radius:20px;}
 input, select{width:85%;padding:12px;border-radius:12px;border:none;margin:6px 0;}
 button{padding:12px 20px;margin:8px;border:none;border-radius:12px;background:#ff69b4;color:white;font-size:16px;cursor:pointer;}
@@ -32,6 +33,7 @@ canvas{margin-top:15px;border-radius:15px;background:#ff69b4;}
 footer{margin-top:30px;padding:15px;background:rgba(255,255,255,0.15);font-size:14px;}
 .heart{position:fixed;font-size:24px;animation:float 3s ease-out forwards;}
 @keyframes float{from{transform:translateY(0);opacity:1;}to{transform:translateY(-200px);opacity:0;}}
+#fancyResults{max-height:500px;overflow-y:auto;}
 </style>
 </head>
 
@@ -41,6 +43,7 @@ footer{margin-top:30px;padding:15px;background:rgba(255,255,255,0.15);font-size:
 
 <nav>
 <a href="#gen">Generator</a>
+<a href="#fancytext">Text Styles</a>
 <a href="#about">About</a>
 <a href="#privacy">Privacy</a>
 <a href="#terms">Terms</a>
@@ -67,6 +70,14 @@ data-full-width-responsive="true"></ins>
   <option value="shadow">💕 Shadow</option>
   <option value="aesthetic">🥰 Aesthetic</option>
   <option value="royal">👑 Royal</option>
+  <option value="neon">🌈 Neon</option>
+  <option value="dreamy">☁️ Dreamy</option>
+  <option value="retro">🎀 Retro</option>
+  <option value="sparkle">✨ Sparkle</option>
+  <option value="pastel">🍬 Pastel</option>
+  <option value="galaxy">🌌 Galaxy</option>
+  <option value="sunset">🌅 Sunset</option>
+  <option value="candy">🍭 Candy</option>
 </select>
 <br>
 
@@ -80,6 +91,16 @@ data-full-width-responsive="true"></ins>
 <h3>Share 💕</h3>
 <button onclick="shareCopy()">Copy Link</button>
 <button onclick="shareSnapchat()">Snapchat 👻</button>
+</div>
+
+<!-- Fancy Text Styles Section -->
+<div id="fancytext" class="container">
+<h3>✨ Fancy Text Styles ✨</h3>
+<p style="font-size:14px;opacity:0.9;">Transform your text into stylish fonts you can copy anywhere!</p>
+<input id="fancyInput" placeholder="Enter text for fancy styles" aria-label="Fancy text input"><br>
+<button onclick="generateFancyText()">Generate Fancy Styles</button>
+
+<div id="fancyResults" style="text-align:left;margin-top:15px;"></div>
 </div>
 
 <!-- Bottom Ad -->
@@ -113,7 +134,7 @@ data-full-width-responsive="true"></ins>
 </footer>
 
 <script>
-const emojis = ["💖","✨","🌸","💕","🥰"];
+const emojis = ["💖","✨","🌸","💕","🥰","💗","💝","🌷","🎀","💫","🦋","🌺","🍀","⭐","🌙","💎","🌈","🍭","☁️","🧸"];
 let lastGenerated = "";
 
 function generate(){
@@ -177,6 +198,48 @@ function drawCanvas(text, style){
       ctx.shadowBlur = 15;
       ctx.fillStyle = "#ffd700";
       break;
+    case "neon":
+      ctx.shadowColor = "#00ff00";
+      ctx.shadowBlur = 25;
+      ctx.fillStyle = "#39ff14";
+      break;
+    case "dreamy":
+      ctx.shadowColor = "#e6e6fa";
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = "#dda0dd";
+      break;
+    case "retro":
+      ctx.shadowColor = "#ff6347";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetX = 3;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = "#ffefd5";
+      break;
+    case "sparkle":
+      ctx.shadowColor = "#ffff00";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = "#fffacd";
+      break;
+    case "pastel":
+      ctx.shadowColor = "#b0e0e6";
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = "#ffc0cb";
+      break;
+    case "galaxy":
+      ctx.shadowColor = "#9400d3";
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = "#e0b0ff";
+      break;
+    case "sunset":
+      ctx.shadowColor = "#ff4500";
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = "#ffa07a";
+      break;
+    case "candy":
+      ctx.shadowColor = "#ff69b4";
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = "#87ceeb";
+      break;
     default:
       ctx.shadowColor = "#ff69b4";
       ctx.shadowBlur = 6;
@@ -190,6 +253,87 @@ function copyText(){ if(!lastGenerated){ alert("Generate first"); return;} navig
 function saveImage(){ if(!lastGenerated){ alert("Generate first"); return;} const c=document.getElementById("canvas"); const a=document.createElement("a"); a.href=c.toDataURL(); a.download="bestie.png"; a.click(); }
 function shareCopy(){ navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
 function shareSnapchat(){ const url=encodeURIComponent(window.location.href); window.open("https://www.snapchat.com/scan?attachment="+url,"_blank"); }
+
+/* Fancy Text Style Generators */
+const fancyStyles = {
+  "𝕊𝕥𝕪𝕝𝕚𝕤𝕙": { upper: "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ", lower: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫" },
+  "𝓢𝓬𝓻𝓲𝓹𝓽": { upper: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩", lower: "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃" },
+  "𝔉𝔯𝔞𝔨𝔱𝔲𝔯": { upper: "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ", lower: "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷" },
+  "🅱🅾🅻🅳": { upper: "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉", lower: "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉" },
+  "Ⓒⓘⓡⓒⓛⓔⓓ": { upper: "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ", lower: "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ" },
+  "𝐁𝐨𝐥𝐝": { upper: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙", lower: "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳" },
+  "𝑰𝒕𝒂𝒍𝒊𝒄": { upper: "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁", lower: "𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛" },
+  "ꜱᴍᴀʟʟᴄᴀᴘꜱ": { upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", lower: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ" },
+  "ᵀⁱⁿʸ": { upper: "ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻ", lower: "ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ" },
+  "uʍop əpᴉsd∩": { upper: "∀qƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄Z", lower: "ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz" },
+  "W̲i̲t̲h̲ ̲L̲i̲n̲e̲": { transform: (t) => t.split('').map(c => c + '\u0332').join('') },
+  "S̶t̶r̶i̶k̶e̶": { transform: (t) => t.split('').map(c => c + '\u0336').join('') },
+  "W̾a̾v̾y̾": { transform: (t) => t.split('').map(c => c + '\u033e').join('') },
+  "꧁༺ Fancy ༻꧂": { prefix: "꧁༺ ", suffix: " ༻꧂" },
+  "★彡 Starry 彡★": { prefix: "★彡 ", suffix: " 彡★" },
+  "•°• Dotted •°•": { prefix: "•°• ", suffix: " •°•" },
+  "『 Bracket 』": { prefix: "『 ", suffix: " 』" },
+  "【 Square 】": { prefix: "【 ", suffix: " 】" },
+  "《 Arrow 》": { prefix: "《 ", suffix: " 》" },
+  "☆ Star ☆": { prefix: "☆ ", suffix: " ☆" },
+  "♡ Heart ♡": { prefix: "♡ ", suffix: " ♡" },
+  "✿ Flower ✿": { prefix: "✿ ", suffix: " ✿" }
+};
+
+function transformText(text, style) {
+  const styleData = fancyStyles[style];
+  if (!styleData) return text;
+
+  if (styleData.transform) {
+    return styleData.transform(text);
+  }
+
+  if (styleData.prefix && styleData.suffix) {
+    return styleData.prefix + text + styleData.suffix;
+  }
+
+  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const lower = "abcdefghijklmnopqrstuvwxyz";
+
+  return text.split('').map(char => {
+    const upperIdx = upper.indexOf(char);
+    const lowerIdx = lower.indexOf(char);
+    if (upperIdx !== -1) return [...styleData.upper][upperIdx] || char;
+    if (lowerIdx !== -1) return [...styleData.lower][lowerIdx] || char;
+    return char;
+  }).join('');
+}
+
+function generateFancyText() {
+  const input = document.getElementById("fancyInput").value.trim();
+  if (!input) { alert("Enter text first"); return; }
+
+  const resultsDiv = document.getElementById("fancyResults");
+  resultsDiv.innerHTML = "";
+
+  Object.keys(fancyStyles).forEach(styleName => {
+    const transformed = transformText(input, styleName);
+    const itemDiv = document.createElement("div");
+    itemDiv.style.cssText = "background:rgba(255,255,255,0.2);padding:12px;margin:8px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;";
+
+    const textSpan = document.createElement("span");
+    textSpan.style.cssText = "font-size:16px;word-break:break-all;flex:1;";
+    textSpan.textContent = transformed;
+
+    const copyBtn = document.createElement("button");
+    copyBtn.textContent = "Copy";
+    copyBtn.style.cssText = "padding:8px 14px;font-size:14px;";
+    copyBtn.onclick = () => {
+      navigator.clipboard.writeText(transformed);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => copyBtn.textContent = "Copy", 1500);
+    };
+
+    itemDiv.appendChild(textSpan);
+    itemDiv.appendChild(copyBtn);
+    resultsDiv.appendChild(itemDiv);
+  });
+}
 
 /* Floating hearts animation */
 for(let i=0;i<12;i++){
