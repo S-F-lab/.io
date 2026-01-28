@@ -67,6 +67,14 @@ data-full-width-responsive="true"></ins>
   <option value="shadow">💕 Shadow</option>
   <option value="aesthetic">🥰 Aesthetic</option>
   <option value="royal">👑 Royal</option>
+  <option value="neon">💜 Neon</option>
+  <option value="rainbow">🌈 Rainbow</option>
+  <option value="sparkle">⭐ Sparkle</option>
+  <option value="dreamy">🦋 Dreamy</option>
+  <option value="retro">🎀 Retro</option>
+  <option value="candy">🍬 Candy</option>
+  <option value="ocean">🌊 Ocean</option>
+  <option value="sunset">🌅 Sunset</option>
 </select>
 <br>
 
@@ -176,6 +184,60 @@ function drawCanvas(text, style){
       ctx.shadowColor = "#800020";
       ctx.shadowBlur = 15;
       ctx.fillStyle = "#ffd700";
+      break;
+    case "neon":
+      ctx.shadowColor = "#bf00ff";
+      ctx.shadowBlur = 25;
+      ctx.fillStyle = "#00ffff";
+      break;
+    case "rainbow":
+      const gradient = ctx.createLinearGradient(50, canvas.height/2, canvas.width-50, canvas.height/2);
+      gradient.addColorStop(0, "#ff0000");
+      gradient.addColorStop(0.17, "#ff8c00");
+      gradient.addColorStop(0.33, "#ffff00");
+      gradient.addColorStop(0.5, "#00ff00");
+      gradient.addColorStop(0.67, "#00bfff");
+      gradient.addColorStop(0.83, "#8b00ff");
+      gradient.addColorStop(1, "#ff1493");
+      ctx.fillStyle = gradient;
+      ctx.shadowColor = "#fff";
+      ctx.shadowBlur = 8;
+      break;
+    case "sparkle":
+      ctx.shadowColor = "#ffff00";
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = "#fff8dc";
+      break;
+    case "dreamy":
+      ctx.shadowColor = "#dda0dd";
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = "#e6e6fa";
+      break;
+    case "retro":
+      ctx.shadowColor = "#ff6347";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetX = 3;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = "#ffe4b5";
+      break;
+    case "candy":
+      ctx.shadowColor = "#ff69b4";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = "#7fffd4";
+      break;
+    case "ocean":
+      ctx.shadowColor = "#006994";
+      ctx.shadowBlur = 15;
+      ctx.fillStyle = "#40e0d0";
+      break;
+    case "sunset":
+      const sunsetGrad = ctx.createLinearGradient(50, canvas.height/2-20, canvas.width-50, canvas.height/2+20);
+      sunsetGrad.addColorStop(0, "#ff4500");
+      sunsetGrad.addColorStop(0.5, "#ff8c00");
+      sunsetGrad.addColorStop(1, "#ffd700");
+      ctx.fillStyle = sunsetGrad;
+      ctx.shadowColor = "#ff6347";
+      ctx.shadowBlur = 12;
       break;
     default:
       ctx.shadowColor = "#ff69b4";
